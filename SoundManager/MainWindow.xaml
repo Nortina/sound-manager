@@ -1,0 +1,55 @@
+﻿<Window x:Class="SoundManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SoundManager"
+        Closing="Window_Closing"
+        StateChanged="Window_StateChanged"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="450" Width="800">
+
+    <ListView ItemsSource="{Binding View}">
+        <ListView.View>
+            <GridView>
+                <GridViewColumn Header="모드" DisplayMemberBinding="{Binding Flow}"/>
+                <GridViewColumn Header="이름" DisplayMemberBinding="{Binding Name}"/>
+                <GridViewColumn Header="모두">
+                    <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsDefaultAll, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn Header="기본">
+                    <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsDefault, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn Header="통신">
+                    <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                            <CheckBox IsChecked="{Binding IsDefaultCommunications, Mode=TwoWay}"/>
+                        </DataTemplate>
+                    </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn Header="볼륨">
+                    <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                            <TextBox Text="{Binding VolumeText, Mode=OneWay}" Width="50" TextAlignment="Right" IsReadOnly="True" />
+                        </DataTemplate>
+                    </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+                <GridViewColumn Header="볼륨">
+                    <GridViewColumn.CellTemplate>
+                        <DataTemplate>
+                            <Slider Value="{Binding Volume, Mode=TwoWay}" Minimum="0" Maximum="1" Width="200" />
+                        </DataTemplate>
+                    </GridViewColumn.CellTemplate>
+                </GridViewColumn>
+            </GridView>
+        </ListView.View>
+    </ListView>
+</Window>
